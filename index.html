@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { text-align: center; font-family: sans-serif; background: #ffe6f0; }
+    #cat { width: 80%; max-width: 300px; }
+    button { font-size: 20px; margin: 4px; padding: 8px 14px; }
+    #ghost { display: none; position: fixed; inset: 0;
+             width: 100%; height: 100%; object-fit: cover; background: black; }
+  </style>
+</head>
+<body>
+  <div id="box">
+    <h2>Find the hidden heart 💗</h2>
+    <img id="cat" src="cute.png"><br>
+    <div id="grid"></div>
+  </div>
+  <img id="ghost" src="ghost.jpg">
+  <audio id="music" src="music.mp3" loop></audio>
+  <audio id="scream" src="scream.mp3" preload="auto"></audio>
+
+  <script>
+    const box = document.getElementById("box");
+    const grid = document.getElementById("grid");
+    const music = document.getElementById("music");
+    const scream = document.getElementById("scream");
+    const ghost = document.getElementById("ghost");
+
+    const heart = Math.floor(Math.random() * 7);
+for (let i = 0; i < 7; i++) {
+  const b = document.createElement("button");
+  b.textContent = "🎁";
+  b.onclick = () => {
+    if (i === heart) {
+      box.innerHTML = "<h2>You found it! 💗</h2><button onclick='ask()'>Submit</button>";
+    } else {
+      b.textContent = "❌";
+    }
+  };
+  grid.appendChild(b);
+  if (i === 3) grid.appendChild(document.createElement("br"));
+}
+
+    function ask() {
+      box.innerHTML = "<h2>Do you want to see my message? 🥺</h2><button onclick='showMessage()'>Yes 💌</button>";
+    }
+
+    function showMessage() {
+      music.play();
+      scream.muted = true;
+      scream.play().then(() => {
+        scream.pause();
+        scream.currentTime = 0;
+        scream.muted = false;
+      });
+
+      const text = "You are very special to me... but look behind you...";
+      box.innerHTML = "<h2 id='msg'></h2>";
+      let n = 0;
+      const typing = setInterval(() => {
+        document.getElementById("msg").textContent = text.slice(0, ++n);
+        if (n === text.length) {
+          clearInterval(typing);
+          setTimeout(boo, 1000);
+        }
+      }, 120);
+    }
+
+    function boo() {
+      music.pause();
+      ghost.style.display = "block";
+      scream.play();
+      setTimeout(() => {
+        ghost.style.display = "none";
+        scream.pause();
+        box.innerHTML = "<h2>It's a prank! 😂</h2>";
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
